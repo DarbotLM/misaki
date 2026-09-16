@@ -22,7 +22,7 @@ dependencies = [
     "addict>=2.4.0,<3",
     "pip>=26.2.1",
     # ^ Spacy needs pip within Python, uv lacks pip by default
-    "regex>=2026.9.3",
+    "regex>=2026.9.10",
 ]
 
 [project.optional-dependencies]
@@ -33,7 +33,7 @@ en = [
     "phonemizer-fork>=3.3.2,<4",
     "espeakng-loader>=0.2.4,<1",
     "torch>=2.14.0,<3",
-    "transformers>=5.16.1,<6",
+    "transformers>=5.17.0,<6",
 ]
 ja = ["fugashi>=1.5.2,<2", "jaconv>=0.5.0,<1", "unidic>=1.1.0,<2", "pyopenjtalk-plus>=0.4.1.post9,<1"]
 ko = ["jamo>=0.4.1,<1", "nltk>=3.10.3,<4", "mecab-python3>=1.0.12,<2", "python-mecab-ko-dic>=2.1.1.post2,<3"]
