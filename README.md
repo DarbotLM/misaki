@@ -1,12 +1,48 @@
 # misaki
 Misaki is a G2P engine designed for [Kokoro](https://github.com/hexgrad/kokoro) models.
 
+### Python 3.14 checkout
+
+This local fork is `misaki==0.9.4+py314.1` and requires **CPython 3.14 only**
+(`>=3.14,<3.15`). Older runtimes are no longer supported. From this directory:
+
+```powershell
+uv sync --locked --all-extras --python 3.14
+uv run --no-sync python -m pytest
+uv build
+```
+
+For English only, use `uv sync --locked --extra en`. Supported extras are `en`,
+`ja`, `ko`, `zh`, and `vi`. The sibling Kokoro project resolves this checkout through
+its local uv source mapping. With pip, install the local directory, not the old
+PyPI release: `python -m pip install ".[en]"`.
+
+English uses spaCy 3.8's small model and the latest compatible PyTorch/Transformers
+stack. `trf=True` is explicitly unavailable: spaCy's curated-transformers 0.3 line
+excludes Python 3.14, while its 2.x line requires Thinc 9, incompatible with stable
+spaCy 3.8. It fails before downloading anything; it does not silently change models.
+The old `he` extra was removed because `mishkal-hebrew` is no longer published and
+its replacement, `phonikud`, excludes Python 3.14. Hebrew remains unsupported.
+
+Japanese uses `pyopenjtalk-plus` for Python 3.14 wheels and the existing `jaconv`
+dependency for width normalization instead of the older `mojimoji` extension.
+The default cutlet backend still requires the UniDic dictionary:
+`uv run --no-sync python -m unidic download`. The `pyopenjtalk` backend can be used
+without that separate UniDic download. Korean now installs `mecab-python3` and its
+Korean dictionary on every platform. Vietnamese includes its previously undeclared
+number-conversion dependency.
+
+Language smoke tests may download the Open JTalk dictionary and NLTK CMU corpus.
+Model and corpus downloads require network access on first use. Pure English
+compatibility tests use local dictionary data and do not download neural models.
+Upgrade the lockfile with `uv lock --upgrade`; a configured mirror may lag PyPI.
+
 Hosted demo: https://hf.co/spaces/hexgrad/Misaki-G2P
 
 ### English Usage
-You can run this in one cell on [Google Colab](https://colab.research.google.com/):
+After installing this checkout in a Python 3.14 notebook:
 ```py
-!pip install -q "misaki[en]"
+# Install this local checkout with its English extra before running the cell.
 
 from misaki import en
 
@@ -24,7 +60,7 @@ To fallback to espeak:
 # Installing espeak varies across platforms, this silent install works on Colab:
 !apt-get -qq -y install espeak-ng > /dev/null 2>&1
 
-!pip install -q "misaki[en]" phonemizer-fork
+# The local English extra includes phonemizer-fork and espeakng-loader.
 
 from misaki import en, espeak
 

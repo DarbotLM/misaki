@@ -6,7 +6,7 @@ import os
 def adjust(arpabets):
     '''Modify arpabets so that it fits our processes'''
     string = " " + " ".join(arpabets) + " $"
-    string = re.sub("\d", "", string)
+    string = re.sub(r"\d", "", string)
     string = string.replace(" T S ", " TS ")
     string = string.replace(" D Z ", " DZ ")
     string = string.replace(" AW ER ", " AWER ")
@@ -164,15 +164,12 @@ def annotate(string, mecab):
     '''attach pos tags to the given string using Mecab
     mecab: mecab object
     '''
-    if os.name == 'nt':
-        parse = mecab.parse(string).split('\n')
-        tokens = []
-        for p in parse[:-2]:
-            p1, p2 = p.split('\t')
-            p2 = p2.split(',')[0]
-            tokens.append((p1, p2))
-    elif os.name == 'posix':
-        tokens = mecab.pos(string)
+    tokens = []
+    node = mecab.parseToNode(string)
+    while node:
+        if node.surface:
+            tokens.append((node.surface, node.feature.split(',')[0]))
+        node = node.next
     
     if re.sub(r'[ \n]', '', string) != "".join(token for token, _ in tokens):
         return string
@@ -245,7 +242,7 @@ def _get_examples():
     examples = []
     for line in text:
         if line.startswith("->"):
-            examples.extend(re.findall("([ㄱ-힣][ ㄱ-힣]*)\[([ㄱ-힣][ ㄱ-힣]*)]", line))
+            examples.extend(re.findall(r"([ㄱ-힣][ ㄱ-힣]*)\[([ㄱ-힣][ ㄱ-힣]*)]", line))
     _examples = []
     for inp, gt in examples:
         for each in gt.split("/"):
@@ -270,7 +267,5 @@ def gloss(verbose, out, inp, rule):
     if verbose and out != inp and out != re.sub("/[EJPB]", "", inp):
         print(compose(inp), "->", compose(out))
         print("\033[1;31m", rule, "\033[0m")
-
-
 
 

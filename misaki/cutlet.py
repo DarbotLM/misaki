@@ -7,7 +7,6 @@ from fugashi import Tagger
 from typing import Tuple
 import importlib.resources
 import jaconv
-import mojimoji
 import re
 import unicodedata
 
@@ -230,7 +229,7 @@ Katakana_Phonetic_Extensions = ['ㇰク','ㇱシ','ㇲス','ㇳト','ㇴヌ','�
 assert all(chr(i) == kk[0] for i, kk in zip(range(12784, 12800), Katakana_Phonetic_Extensions))
 Katakana_Phonetic_Extensions = {kk[0]: kk[1] for kk in Katakana_Phonetic_Extensions}
 
-with importlib.resources.open_text(data, 'ja_words.txt') as r:
+with importlib.resources.files(data).joinpath('ja_words.txt').open(encoding='utf-8') as r:
     JA_WORDS = frozenset({line.strip() for line in r})
 
 def add_dakuten(kk):
@@ -298,9 +297,9 @@ class Cutlet:
             text = text.replace(k, v)
         text = unicodedata.normalize('NFKC', text)
         # convert all full-width alphanum to half-width, since it can go out as-is
-        text = mojimoji.zen_to_han(text, kana=False)
+        text = jaconv.z2h(text, kana=False, digit=True, ascii=True)
         # replace half-width katakana with full-width
-        text = mojimoji.han_to_zen(text, digit=False, ascii=False)
+        text = jaconv.h2z(text, kana=True, digit=False, ascii=False)
         return ''.join([(' '+Convert(t)) if t.isdigit() else t for t in re.findall(r'\d+|\D+', text)])
 
     def _romaji_tokens(self, words):

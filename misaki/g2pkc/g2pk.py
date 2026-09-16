@@ -32,12 +32,9 @@ class G2p(object):
         self.idioms_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "idioms.txt")
 
     def get_mecab(self):
-        if os.name == 'nt':
-            import MeCab
-            return MeCab.Tagger()
-        elif os.name == 'posix':
-            import mecab
-            return mecab.MeCab()
+        import MeCab
+        import mecab_ko_dic
+        return MeCab.Tagger(f'-r "{os.devnull}" -d "{mecab_ko_dic.dictionary_path}"')
 
     def idioms(self, string, descriptive=False, verbose=False):
         '''Process each line in `idioms.txt`

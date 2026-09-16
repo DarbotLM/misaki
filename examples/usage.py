@@ -1,11 +1,18 @@
 """
 To run:
-uv venv --seed -p 3.11
+uv venv --seed -p 3.14
 uv pip install ".[en]"
-uv run examples/usage.py    
+uv run examples/usage.py
 """
 
+import sys
+
 from misaki import en
+
+try:
+    sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+except (AttributeError, ValueError):
+    pass
 
 g2p = en.G2P(trf=False, british=False, fallback=None) # no transformer, American English
 
