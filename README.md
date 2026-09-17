@@ -3,6 +3,11 @@ Misaki is a G2P engine designed for [Kokoro](https://github.com/hexgrad/kokoro) 
 
 ### Python 3.14 checkout
 
+English uses upstream `phonemizer>=3.4.0`, including its eSpeak data-path API.
+This matches Kokoro ONNX and avoids installing two distributions that overwrite
+the same `phonemizer` module. Existing environments can migrate with
+`uv sync --locked --all-extras --reinstall-package phonemizer`.
+
 This local fork is `misaki==0.9.4+py314.1` and requires **CPython 3.14 only**
 (`>=3.14,<3.15`). Older runtimes are no longer supported. From this directory:
 

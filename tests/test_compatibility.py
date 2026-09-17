@@ -1,10 +1,20 @@
 from importlib import resources
+from importlib.metadata import requires, version
 
+from packaging.requirements import Requirement
+from packaging.version import Version
 import pytest
 import spacy
 
 from misaki import data, en, espeak
 from misaki.token import MToken
+
+
+def test_upstream_phonemizer_dependency():
+    dependencies = {Requirement(item).name for item in requires("misaki")}
+    assert "phonemizer" in dependencies
+    assert "phonemizer-fork" not in dependencies
+    assert Version(version("phonemizer")) >= Version("3.4.0")
 
 
 @pytest.mark.parametrize("british", [False, True])
