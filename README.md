@@ -1,4 +1,8 @@
 # misaki
+
+[Complete speech-stack wiki](https://dayour.github.io/kokoro-onnx/misaki/overview/) |
+[Fork releases](https://github.com/dayour/misaki/releases)
+
 Misaki is a G2P engine designed for [Kokoro](https://github.com/hexgrad/kokoro) models.
 
 ### Python 3.14 checkout
@@ -65,7 +69,7 @@ To fallback to espeak:
 # Installing espeak varies across platforms, this silent install works on Colab:
 !apt-get -qq -y install espeak-ng > /dev/null 2>&1
 
-# The local English extra includes phonemizer-fork and espeakng-loader.
+# The local English extra includes upstream phonemizer and espeakng-loader.
 
 from misaki import en, espeak
 
