@@ -1,7 +1,8 @@
 # misaki
 
 [Complete speech-stack wiki](https://dayour.github.io/kokoro-onnx/misaki/overview/) |
-[Fork releases](https://github.com/dayour/misaki/releases)
+[Fork releases](https://github.com/DarbotLM/misaki/releases) |
+[Latest Python 3.14 release](https://github.com/DarbotLM/misaki/releases/tag/py314-2026.11.22)
 
 Misaki is a G2P engine designed for [Kokoro](https://github.com/hexgrad/kokoro) models.
 
@@ -12,7 +13,7 @@ This matches Kokoro ONNX and avoids installing two distributions that overwrite
 the same `phonemizer` module. Existing environments can migrate with
 `uv sync --locked --all-extras --reinstall-package phonemizer`.
 
-This local fork is `misaki==0.9.4+py314.1` and requires **CPython 3.14 only**
+This DarbotLM fork is `misaki==0.9.4+py314.1` and requires **CPython 3.14 only**
 (`>=3.14,<3.15`). Older runtimes are no longer supported. From this directory:
 
 ```powershell
@@ -45,6 +46,12 @@ Language smoke tests may download the Open JTalk dictionary and NLTK CMU corpus.
 Model and corpus downloads require network access on first use. Pure English
 compatibility tests use local dictionary data and do not download neural models.
 Upgrade the lockfile with `uv lock --upgrade`; a configured mirror may lag PyPI.
+
+The `py314-2026.11.22` release republishes the clean
+`misaki==0.9.4+py314.1` wheel and source distribution with paired speech-stack
+checksums and provenance. The source and package version are unchanged from the
+September wheel, but the immutable release tag keeps the complete paired stack
+discoverable together.
 
 Hosted demo: https://hf.co/spaces/hexgrad/Misaki-G2P
 

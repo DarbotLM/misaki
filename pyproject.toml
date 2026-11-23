@@ -44,8 +44,8 @@ vi = ["misaki[en]==0.9.4+py314.1", "underthesea>=9.5.0,<10", "vietnam-number>=1.
 dev = ["pytest>=9.1.1,<10"]
 
 [project.urls]
-Homepage = "https://github.com/dayour/misaki"
-Repository = "https://github.com/dayour/misaki"
+Homepage = "https://github.com/DarbotLM/misaki"
+Repository = "https://github.com/DarbotLM/misaki"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
