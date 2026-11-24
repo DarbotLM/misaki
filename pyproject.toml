@@ -3,7 +3,7 @@ allow-direct-references = true
 
 [project]
 name = "misaki"
-version = "0.9.4+py314.1"
+version = "0.9.4+py315.1"
 description = "G2P engine for TTS"
 readme = "README.md"
 authors = [
@@ -13,11 +13,11 @@ license = { file = "LICENSE" }
 classifiers = [
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3 :: Only",
-    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
     "License :: OSI Approved :: Apache Software License",
     "Operating System :: OS Independent",
 ]
-requires-python = ">=3.14, <3.15"
+requires-python = ">=3.15,<3.16"
 dependencies = [
     "addict>=2.4.0,<3",
     "pip>=26.2.1",
@@ -36,9 +36,9 @@ en = [
     "transformers>=5.17.0,<6",
 ]
 ja = ["fugashi>=1.5.2,<2", "jaconv>=0.5.0,<1", "unidic>=1.1.0,<2", "pyopenjtalk-plus>=0.4.1.post9,<1"]
-ko = ["jamo>=0.4.1,<1", "nltk>=3.10.3,<4", "mecab-python3>=1.0.12,<2", "python-mecab-ko-dic>=2.1.1.post2,<3"]
+ko = ["jamo>=0.4.1,<1", "nltk>=3.10.3,<4", "mecab-python3>=1.0.12,<2; python_version < '3.15'", "python-mecab-ko-dic>=2.1.1.post2,<3; python_version < '3.15'"]
 zh = ["jieba>=0.42.1,<1", "ordered-set>=4.1.0,<5", "pypinyin>=0.55.0,<1", "cn2an>=0.5.24,<1", "pypinyin-dict>=0.9.0,<1"]
-vi = ["misaki[en]==0.9.4+py314.1", "underthesea>=9.5.0,<10", "vietnam-number>=1.0.6,<2"]
+vi = ["misaki[en]==0.9.4+py315.1", "underthesea>=9.5.0,<10", "vietnam-number>=1.0.6,<2"]
 
 [dependency-groups]
 dev = ["pytest>=9.1.1,<10"]

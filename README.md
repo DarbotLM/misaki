@@ -2,22 +2,22 @@
 
 [Complete speech-stack wiki](https://dayour.github.io/kokoro-onnx/misaki/overview/) |
 [Fork releases](https://github.com/DarbotLM/misaki/releases) |
-[Latest Python 3.14 release](https://github.com/DarbotLM/misaki/releases/tag/py314-2026.11.22)
+[Latest Python 3.15.2 release](https://github.com/DarbotLM/misaki/releases/tag/py315-2026.11.24)
 
 Misaki is a G2P engine designed for [Kokoro](https://github.com/hexgrad/kokoro) models.
 
-### Python 3.14 checkout
+### Python 3.15.2 checkout
 
 English uses upstream `phonemizer>=3.4.0`, including its eSpeak data-path API.
 This matches Kokoro ONNX and avoids installing two distributions that overwrite
 the same `phonemizer` module. Existing environments can migrate with
 `uv sync --locked --all-extras --reinstall-package phonemizer`.
 
-This DarbotLM fork is `misaki==0.9.4+py314.1` and requires **CPython 3.14 only**
-(`>=3.14,<3.15`). Older runtimes are no longer supported. From this directory:
+This local fork is `misaki==0.9.4+py315.1` and requires **CPython 3.15.2 only**
+(`>=3.15,<3.16`). Older runtimes are no longer supported. From this directory:
 
 ```powershell
-uv sync --locked --all-extras --python 3.14
+uv sync --locked --all-extras --python 3.15.2
 uv run --no-sync python -m pytest
 uv build
 ```
@@ -29,12 +29,12 @@ PyPI release: `python -m pip install ".[en]"`.
 
 English uses spaCy 3.8's small model and the latest compatible PyTorch/Transformers
 stack. `trf=True` is explicitly unavailable: spaCy's curated-transformers 0.3 line
-excludes Python 3.14, while its 2.x line requires Thinc 9, incompatible with stable
+excludes Python 3.15.2, while its 2.x line requires Thinc 9, incompatible with stable
 spaCy 3.8. It fails before downloading anything; it does not silently change models.
 The old `he` extra was removed because `mishkal-hebrew` is no longer published and
-its replacement, `phonikud`, excludes Python 3.14. Hebrew remains unsupported.
+its replacement, `phonikud`, excludes Python 3.15.2. Hebrew remains unsupported.
 
-Japanese uses `pyopenjtalk-plus` for Python 3.14 wheels and the existing `jaconv`
+Japanese uses `pyopenjtalk-plus` for Python 3.15.2 wheels and the existing `jaconv`
 dependency for width normalization instead of the older `mojimoji` extension.
 The default cutlet backend still requires the UniDic dictionary:
 `uv run --no-sync python -m unidic download`. The `pyopenjtalk` backend can be used
@@ -56,7 +56,7 @@ discoverable together.
 Hosted demo: https://hf.co/spaces/hexgrad/Misaki-G2P
 
 ### English Usage
-After installing this checkout in a Python 3.14 notebook:
+After installing this checkout in a Python 3.15.2 notebook:
 ```py
 # Install this local checkout with its English extra before running the cell.
 

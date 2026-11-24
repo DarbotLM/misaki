@@ -522,7 +522,7 @@ class G2P:
     def __init__(self, version=None, trf=False, british=False, fallback=None, unk='❓'):
         if trf:
             raise RuntimeError(
-                "Transformer-based spaCy G2P requires an upstream Python 3.14-compatible "
+                "Transformer-based spaCy G2P requires an upstream Python 3.15.2-compatible "
                 "spaCy curated-transformers release. Use trf=False."
             )
         self.version = version

@@ -1,6 +1,6 @@
 """
 To run:
-uv venv --seed -p 3.14
+uv venv --seed -p 3.15.2
 uv pip install ".[en]"
 uv run examples/usage.py
 """
