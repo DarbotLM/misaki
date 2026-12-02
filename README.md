@@ -14,7 +14,7 @@ data-path API. This matches Kokoro ONNX and avoids installing two distributions
 that overwrite the same `phonemizer` module. Existing environments can migrate
 with `uv sync --locked --all-extras --reinstall-package phonemizer`.
 
-This local fork is `misaki==0.9.4+py315.1` and requires **CPython 3.15.2 only**
+This local fork is `misaki==0.9.4+py315.2` and requires **CPython 3.15.2 only**
 (`>=3.15,<3.16`). Older runtimes are no longer supported. From this directory:
 
 ```powershell
@@ -32,16 +32,9 @@ English uses spaCy 3.8's small model and the latest compatible PyTorch/Transform
 stack. `trf=True` is explicitly unavailable: spaCy's curated-transformers 0.3 line
 excludes Python 3.15.2, while its 2.x line requires Thinc 9, incompatible with stable
 spaCy 3.8. It fails before downloading anything; it does not silently change models.
-The old `he` extra was removed because `mishkal-hebrew` is no longer published and
-its replacement, `phonikud`, excludes Python 3.15.2. Hebrew remains unsupported.
 
-Japanese uses `pyopenjtalk-plus` for Python 3.15.2 wheels and the existing `jaconv`
-dependency for width normalization instead of the older `mojimoji` extension.
-The default cutlet backend still requires the UniDic dictionary:
-`uv run --no-sync python -m unidic download`. The `pyopenjtalk` backend can be used
-without that separate UniDic download. Korean now installs `mecab-python3` and its
-Korean dictionary on every platform. Vietnamese includes its previously undeclared
-number-conversion dependency.
+
+
 
 Language smoke tests may download the Open JTalk dictionary and NLTK CMU corpus.
 Model and corpus downloads require network access on first use. Pure English
@@ -49,12 +42,11 @@ compatibility tests use local dictionary data and do not download neural models.
 Upgrade the lockfile with `uv lock --upgrade`; a configured mirror may lag PyPI.
 
 The current **`py315-2026.12.02`** release publishes the Python 3.15.2
-`misaki==0.9.4+py315.1` wheel and source distribution with paired speech-stack
+`misaki==0.9.4+py315.2` wheel and source distribution with paired speech-stack
 checksums and provenance alongside [`DarbotLM/fonnx`](https://github.com/DarbotLM/fonnx/releases/tag/py315-2026.12.02),
 [`DarbotLM/kokoro`](https://github.com/DarbotLM/kokoro/releases/tag/py315-2026.12.02),
 [`DarbotLM/kokoro-onnx`](https://github.com/DarbotLM/kokoro-onnx/releases/tag/py315-2026.12.02),
-and [`DarbotLM/gen-audio v0.8.0`](https://github.com/DarbotLM/gen-audio/releases/tag/v0.8.0)
-(the older `py314-2026.11.22` tag remains as an archived Python 3.14 snapshot).
+and [`DarbotLM/gen-audio v0.8.0`](https://github.com/DarbotLM/gen-audio/releases/tag/v0.8.0).
 
 Hosted demo: https://hf.co/spaces/hexgrad/Misaki-G2P
 
