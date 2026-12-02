@@ -17,7 +17,7 @@ From the repository root:
 python scripts\build_release.py `
   --repo . `
   --ref 7e69ac16cf444c734d5317d83aece627f4a74a1d `
-  --tag py315-2026.11.24 `
+  --tag py315-2026.12.02 `
   --python 3.15.2 `
   --output C:\releases\misaki-py315
 ```

@@ -48,11 +48,13 @@ Model and corpus downloads require network access on first use. Pure English
 compatibility tests use local dictionary data and do not download neural models.
 Upgrade the lockfile with `uv lock --upgrade`; a configured mirror may lag PyPI.
 
-The `py314-2026.11.22` release republishes the clean
-`misaki==0.9.4+py314.1` wheel and source distribution with paired speech-stack
-checksums and provenance. The source and package version are unchanged from the
-September wheel, but the immutable release tag keeps the complete paired stack
-discoverable together.
+The current **`py315-2026.12.02`** release publishes the Python 3.15.2
+`misaki==0.9.4+py315.1` wheel and source distribution with paired speech-stack
+checksums and provenance alongside [`DarbotLM/fonnx`](https://github.com/DarbotLM/fonnx/releases/tag/py315-2026.12.02),
+[`DarbotLM/kokoro`](https://github.com/DarbotLM/kokoro/releases/tag/py315-2026.12.02),
+[`DarbotLM/kokoro-onnx`](https://github.com/DarbotLM/kokoro-onnx/releases/tag/py315-2026.12.02),
+and [`DarbotLM/gen-audio v0.8.0`](https://github.com/DarbotLM/gen-audio/releases/tag/v0.8.0)
+(the older `py314-2026.11.22` tag remains as an archived Python 3.14 snapshot).
 
 Hosted demo: https://hf.co/spaces/hexgrad/Misaki-G2P
 
