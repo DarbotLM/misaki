@@ -44,10 +44,18 @@ def test_espeak_fallback():
     assert rating == 2
 
 
-def test_transformer_g2p_fails_before_downloading(monkeypatch):
-    def unexpected_download(*args, **kwargs):
-        pytest.fail("Unsupported G2P must fail before downloading a model")
+def test_transformer_g2p_loads_en_core_web_trf(monkeypatch):
+    loaded = {}
 
-    monkeypatch.setattr(spacy.cli, "download", unexpected_download)
-    with pytest.raises(RuntimeError, match="trf=False"):
-        en.G2P(trf=True)
+    def fake_load(name, enable):
+        loaded["name"] = name
+        loaded["enable"] = list(enable)
+        return spacy.blank("en")
+
+    monkeypatch.setattr(spacy.util, "is_package", lambda name: True)
+    monkeypatch.setattr(spacy, "load", fake_load)
+    g2p = en.G2P(trf=True, fallback=lambda token: ("", 0))
+    phonemes, tokens = g2p("Hello world.")
+    assert loaded == {"name": "en_core_web_trf", "enable": ["transformer", "tagger"]}
+    assert phonemes
+    assert tokens

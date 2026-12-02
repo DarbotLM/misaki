@@ -520,17 +520,21 @@ class FallbackNetwork:
 
 class G2P:
     def __init__(self, version=None, trf=False, british=False, fallback=None, unk='❓'):
-        if trf:
-            raise RuntimeError(
-                "Transformer-based spaCy G2P requires an upstream Python 3.15.2-compatible "
-                "spaCy curated-transformers release. Use trf=False."
-            )
         self.version = version
         self.british = british
-        name = f"en_core_web_{'trf' if trf else 'sm'}"
+        self.trf = bool(trf)
+        if self.trf:
+            try:
+                import spacy_curated_transformers  # noqa: F401
+            except ImportError as exc:
+                raise RuntimeError(
+                    "Transformer-based spaCy G2P (trf=True) requires the misaki[trf] extra "
+                    "(spacy-curated-transformers, curated-transformers, curated-tokenizers)."
+                ) from exc
+        name = f"en_core_web_{'trf' if self.trf else 'sm'}"
         if not spacy.util.is_package(name):
             spacy.cli.download(name)
-        components = ['transformer' if trf else 'tok2vec', 'tagger']
+        components = ['transformer' if self.trf else 'tok2vec', 'tagger']
         self.nlp = spacy.load(name, enable=components)
         self.lexicon = Lexicon(british)
         self.fallback = fallback if fallback else FallbackNetwork(british)

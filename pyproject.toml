@@ -22,7 +22,7 @@ dependencies = [
     "addict>=2.4.0,<3",
     "pip>=26.3",
     # ^ Spacy needs pip within Python, uv lacks pip by default
-    "regex>=2026.9.10",
+    "regex>=2026.11.24",
 ]
 
 [project.optional-dependencies]
@@ -30,18 +30,25 @@ en = [
     "num2words>=0.5.14,<1",
     "numpy>=2.5.5,<3",
     "spacy>=3.8.18,<3.9",
+    "thinc>=10.0.0,<11",
     "phonemizer>=3.6.0,<4",
     "espeakng-loader>=0.2.4,<1",
     "torch>=2.15.0,<3",
     "transformers>=5.24.1,<6",
 ]
-ja = ["fugashi>=1.5.2,<2", "jaconv>=0.5.0,<1", "unidic>=1.1.0,<2", "pyopenjtalk-plus>=0.4.1.post9,<1"]
-ko = ["jamo>=0.4.1,<1", "nltk>=3.10.3,<4", "mecab-python3>=1.0.12,<2; python_version < '3.15'", "python-mecab-ko-dic>=2.1.1.post2,<3; python_version < '3.15'"]
+trf = [
+    "misaki[en]==0.9.4+py315.2",
+    "spacy-curated-transformers>=0.3.1,<1",
+    "curated-transformers>=0.1.1,<0.2",
+    "curated-tokenizers>=0.0.9,<0.1",
+]
+ja = ["fugashi>=1.5.2,<2", "jaconv>=0.5.0,<1", "unidic>=1.1.0,<2", "pyopenjtalk-plus>=0.4.1.post10,<1"]
+ko = ["jamo>=0.4.1,<1", "nltk>=3.10.4,<4", "mecab-python3>=1.0.12,<2; python_version < '3.15'", "python-mecab-ko-dic>=2.1.1.post2,<3; python_version < '3.15'"]
 zh = ["jieba>=0.42.1,<1", "ordered-set>=4.1.0,<5", "pypinyin>=0.55.0,<1", "cn2an>=0.5.24,<1", "pypinyin-dict>=0.9.0,<1"]
 vi = ["misaki[en]==0.9.4+py315.2", "underthesea>=9.5.0,<10", "vietnam-number>=1.0.6,<2"]
 
 [dependency-groups]
-dev = ["pytest>=9.1.1,<10"]
+dev = ["pytest>=9.2.0,<10"]
 
 [project.urls]
 Homepage = "https://github.com/DarbotLM/misaki"
@@ -51,5 +58,5 @@ Repository = "https://github.com/DarbotLM/misaki"
 testpaths = ["tests"]
 
 [build-system]
-requires = ["hatchling>=1.32.0"]
+requires = ["hatchling>=1.33.0,<2"]
 build-backend = "hatchling.build"

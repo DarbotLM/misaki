@@ -9,7 +9,7 @@ Misaki is a G2P engine designed for [Kokoro](https://github.com/hexgrad/kokoro) 
 ### Python 3.15.2 checkout
 
 English uses upstream `phonemizer>=3.6.0` (with `numpy>=2.5.5`, `torch>=2.15.0`,
-`transformers>=5.24.1`, `spacy>=3.8.18`, and `pip>=26.3`), including its eSpeak
+`transformers>=5.25.1`, `spacy>=3.8.18`, `thinc>=10.0.0`, and `pip>=26.3`), including its eSpeak
 data-path API. This matches Kokoro ONNX and avoids installing two distributions
 that overwrite the same `phonemizer` module. Existing environments can migrate
 with `uv sync --locked --all-extras --reinstall-package phonemizer`.
@@ -28,10 +28,12 @@ For English only, use `uv sync --locked --extra en`. Supported extras are `en`,
 its local uv source mapping. With pip, install the local directory, not the old
 PyPI release: `python -m pip install ".[en]"`.
 
-English uses spaCy 3.8's small model and the latest compatible PyTorch/Transformers
-stack. `trf=True` is explicitly unavailable: spaCy's curated-transformers 0.3 line
-excludes Python 3.15.2, while its 2.x line requires Thinc 9, incompatible with stable
-spaCy 3.8. It fails before downloading anything; it does not silently change models.
+English uses **spaCy 3.8.20 compiled natively against Thinc 10.0.0** (`cp315`)
+and the latest compatible PyTorch 2.15 / Transformers stack. **Both `trf=False`
+(`en_core_web_sm`) and `trf=True` (`en_core_web_trf`) are supported and validated
+on Python 3.15.2** via the `misaki[trf]` extra (`spacy-curated-transformers 0.3.1`,
+`curated-transformers 0.1.1`, and `curated-tokenizers 0.0.9` `cp315` wheels from
+[`DarbotLM/fonnx`](https://github.com/DarbotLM/fonnx/releases/tag/py315-2026.12.02)).
 
 
 
