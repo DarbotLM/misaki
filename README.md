@@ -1,17 +1,18 @@
 # misaki
 
-[Complete speech-stack wiki](https://dayour.github.io/kokoro-onnx/misaki/overview/) |
+[Complete speech-stack wiki](https://darbotlm.github.io/kokoro-onnx/misaki/overview/) |
 [Fork releases](https://github.com/DarbotLM/misaki/releases) |
-[Latest Python 3.15.2 release](https://github.com/DarbotLM/misaki/releases/tag/py315-2026.11.24)
+[Latest Python 3.15.2 release](https://github.com/DarbotLM/misaki/releases/tag/py315-2026.12.02)
 
 Misaki is a G2P engine designed for [Kokoro](https://github.com/hexgrad/kokoro) models.
 
 ### Python 3.15.2 checkout
 
-English uses upstream `phonemizer>=3.4.0`, including its eSpeak data-path API.
-This matches Kokoro ONNX and avoids installing two distributions that overwrite
-the same `phonemizer` module. Existing environments can migrate with
-`uv sync --locked --all-extras --reinstall-package phonemizer`.
+English uses upstream `phonemizer>=3.6.0` (with `numpy>=2.5.5`, `torch>=2.15.0`,
+`transformers>=5.24.1`, `spacy>=3.8.18`, and `pip>=26.3`), including its eSpeak
+data-path API. This matches Kokoro ONNX and avoids installing two distributions
+that overwrite the same `phonemizer` module. Existing environments can migrate
+with `uv sync --locked --all-extras --reinstall-package phonemizer`.
 
 This local fork is `misaki==0.9.4+py315.1` and requires **CPython 3.15.2 only**
 (`>=3.15,<3.16`). Older runtimes are no longer supported. From this directory:
