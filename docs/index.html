@@ -27,6 +27,7 @@
   <h2>Install on Windows x64</h2>
   <p>Use CPython 3.15 and the five native or adapted wheels for Thinc, spaCy, spacy-curated-transformers, curated-transformers and curated-tokenizers from the <a href="https://github.com/DarbotLM/fonnx/releases/tag/py315-2026.12.02">FONNX native-wheel release</a>. From a checkout of the 0.9.5 tag, place the wheels in <code>../dist/wheels-cp315</code> and run these PowerShell commands.</p>
   <pre><code>uv sync --locked --extra trf --python 3.15.2
+uv pip install kernels==0.19.1
 uv run --no-sync python -m spacy download en_core_web_sm
 uv run --no-sync python -m spacy download en_core_web_trf</code></pre>
   <h2>Convert text to phonemes</h2>
@@ -36,6 +37,7 @@ g2p = en.G2P(trf=False, british=False)
 phonemes, tokens = g2p("The river flows through the city.")
 print(phonemes)</code></pre>
   <p>Use <code>trf=True</code> for the transformer tagger or <code>british=True</code> for British English. The English dependency set uses spaCy 3.8.20 with Thinc 10.0.0. The transformer model uses the compatible curated adapter 0.3.1.</p>
+  <p>The default English neural fallback uses <code>kernels==0.19.1</code> with Transformers 5.25.1. Japanese, Korean and Vietnamese on CPython 3.15 require additional native libraries. Follow the <a href="https://github.com/DarbotLM/misaki/blob/main/BUILDING.md#optional-windows-runtimes">Windows runtime notes</a> for those languages.</p>
   <h2>Verify the release</h2>
   <p>The <a href="https://github.com/DarbotLM/misaki/releases/tag/v0.9.5">release</a> includes the wheel, source archive, <a href="https://github.com/DarbotLM/misaki/releases/download/v0.9.5/SHA256SUMS.txt">SHA-256 checksums</a> and <a href="https://github.com/DarbotLM/misaki/releases/download/v0.9.5/provenance.json">build provenance</a>. The builder produces each distribution twice from the tagged Git tree and compares the resulting bytes.</p>
   <footer><a href="https://github.com/DarbotLM/misaki/blob/v0.9.5/README.md">Language support and API examples</a></footer>

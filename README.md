@@ -27,6 +27,8 @@ uv run --no-sync python -m pytest tests/test_compatibility.py
 uv build
 ```
 
+The default English out-of-vocabulary neural fallback also needs `kernels==0.19.1` with Transformers 5.25.1. After syncing, install it with `uv pip install kernels==0.19.1`. For eSpeak fallback, pass `espeak.EspeakFallback(british=False)` to `en.G2P`.
+
 For English only, use `uv sync --locked --extra en`. Supported extras are `en`,
 `trf`, `ja`, `ko`, `zh`, and `vi`. The sibling Kokoro project resolves this checkout through
 its local uv source mapping. With pip, install from this checkout using
@@ -37,6 +39,7 @@ Japanese and Vietnamese. Use an x64 Visual Studio developer shell with the
 Windows SDK and Rust toolchain. The Japanese tokenizer needs the
 [MeCab SDK used by fugashi](https://github.com/chezou/mecab/releases/tag/mecab-0.996-msvc-5).
 Its upstream build looks for the headers, import library and DLL in `C:\mecab`.
+Korean on CPython 3.15 also needs a separately built MeCab Python binding and the Korean dictionary. See the [optional Windows runtime notes](BUILDING.md#optional-windows-runtimes).
 Then run `uv sync --locked --all-extras` and `uv run --no-sync python -m pytest`.
 
 English uses **spaCy 3.8.20 compiled natively against Thinc 10.0.0** (`cp315`)
