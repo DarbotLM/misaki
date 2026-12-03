@@ -84,7 +84,7 @@ def verify_remote_tag(repo: Path, remote: str, tag: str, commit: str) -> dict[st
         raise ReleaseError(
             f"Remote tag {tag} resolves to {peeled or 'missing'}, not requested commit {commit}."
         )
-    return {"tag": tag, "remote": remote, "object": peeled}
+    return {"tag": tag, "verification": "git ls-remote", "object": peeled}
 
 
 def verify_supplied_tag(tag: str, supplied: str, commit: str) -> dict[str, str]:
@@ -92,7 +92,7 @@ def verify_supplied_tag(tag: str, supplied: str, commit: str) -> dict[str, str]:
         raise ReleaseError("--tag-object must be a full 40-character Git object ID.")
     if supplied != commit:
         raise ReleaseError(f"Supplied {tag} object {supplied} does not equal source commit {commit}.")
-    return {"tag": tag, "remote": "verified-by-caller", "object": supplied}
+    return {"tag": tag, "verification": "verified-by-caller", "object": supplied}
 
 
 def read_pyproject(repo: Path, commit: str) -> dict:
@@ -297,7 +297,9 @@ def main() -> int:
     package_version = pyproject["project"]["version"]
     requires_python = pyproject["project"]["requires-python"]
 
-    with tempfile.TemporaryDirectory(prefix="misaki-release-") as temporary:
+    staging = repo / "build" / "release"
+    staging.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix=f"{commit[:12]}-", dir=staging) as temporary:
         work = Path(temporary)
         built1, source1 = build_once(
             repo, commit, args.uv, args.python, work, 1, args.offline, epoch, args.no_build_isolation
@@ -318,10 +320,11 @@ def main() -> int:
             shutil.copy2(artifact, destination)
             final.append(destination)
 
+        build_python = run([args.uv, "python", "find", args.python]).decode().strip()
+        build_python_version = run([build_python, "--version"]).decode().strip()
         provenance = {
             "schema": "misaki.release-provenance/v1",
-            "repository": str(repo),
-            "remote": args.remote,
+            "repository": pyproject["project"]["urls"]["Repository"],
             "tag": tag,
             "commit": commit,
             "tree": tree,
@@ -332,9 +335,7 @@ def main() -> int:
                 "requiresPython": requires_python,
             },
             "tools": {
-                "python": f"{sys.version_info.major}.{sys.version_info.minor}.{sys.version_info.micro}",
-                "pythonExecutable": sys.executable,
-                "requestedPython": args.python,
+                "python": build_python_version.removeprefix("Python "),
                 "uv": run([args.uv, "--version"]).decode().strip(),
             },
             "sourceArchiveSha256": source1["sha256"],

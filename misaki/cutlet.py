@@ -397,9 +397,6 @@ class Cutlet:
         if kk == 'ー': # 長音符
             return 'ː'
         if kk == 'っ':
-            # tnk = self.table.get(nk)
-            # if tnk and tnk[0] in 'bdɸɡhçijkmnɲopɾstɯvβz':
-            #     return tnk[0]
             return 'ʔ'
         if kk == 'ん':
             # https://en.wikipedia.org/wiki/N_(kana)

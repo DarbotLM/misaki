@@ -51,14 +51,13 @@ class TokenContext:
     future_vowel: Optional[bool] = None
     future_to: bool = False
 
-# BEGIN HACK: Scope so we don't use regex elsewhere.
+# Compile the Unicode tokenizer once; keep the optional regex module local.
 def make_subtokenize_once():
     import regex
     SUBTOKEN_REGEX = regex.compile(r"^['‘’]+|\p{Lu}(?=\p{Lu}\p{Ll})|(?:^-)?(?:\d?[,.]?\d)+|[-_]+|['‘’]{2,}|\p{L}*?(?:['‘’]\p{L})*?\p{Ll}(?=\p{Lu})|\p{L}+(?:['‘’]\p{L})*|[^-_\p{L}'‘’\d]|['‘’]+$")
     return (lambda word: regex.findall(SUBTOKEN_REGEX, word))
 subtokenize = make_subtokenize_once()
 del make_subtokenize_once
-# END HACK: Delete make_subtokenize_once so we can't call it again.
 
 LINK_REGEX = re.compile(r'\[([^\]]+)\]\(([^\)]*)\)')
 
@@ -125,7 +124,7 @@ def is_digit(text):
 class Lexicon:
     @staticmethod
     def grow_dictionary(d):
-        # HACK: Inefficient but correct.
+        # Add case variants without overriding explicit dictionary entries.
         e = {}
         for k, v in d.items():
             if len(k) < 2:
@@ -301,10 +300,6 @@ class Lexicon:
 
     def _ing(self, stem):
         # https://en.wiktionary.org/wiki/-ing
-        # if self.british:
-            # TODO: Fix this
-            # r = 'ɹ' if stem.endswith('ring') and stem[-1] in 'əː' else ''
-            # return stem + r + 'ɪŋ'
         if not stem:
             return None
         elif self.british:
@@ -488,10 +483,6 @@ class Lexicon:
             return apply_stress(ps, tk._.stress), rating
         elif not all(ord(c) in LEXICON_ORDS for c in word):
             return None, None
-        # if word != word.lower() and (word == word.upper() or word[1:] == word[1:].lower()):
-        #     ps, rating = self.get_word(word.lower(), tk.tag, stress, ctx)
-        #     if ps is not None:
-        #         return apply_stress(self.append_currency(ps, tk._.currency), tk._.stress), rating
         return None, None
 
 class FallbackNetwork:
@@ -575,7 +566,6 @@ class G2P:
 
     def tokenize(self, text: str, tokens, features) -> List[MToken]:
         doc = self.nlp(text)
-        # print(doc._.trf_data.all_outputs[0].data.shape, doc._.trf_data.all_outputs[0].lengths)
         mutable_tokens = [MToken(
             text=tk.text, tag=tk.tag_, whitespace=tk.whitespace_,
             _=MToken.Underscore(is_head=True, num_flags='', prespace=False)
@@ -633,8 +623,6 @@ class G2P:
                 elif tk.tag in PUNCT_TAGS and not all(97 <= ord(c.lower()) <= 122 for c in tk.text):
                     tk.phonemes = PUNCT_TAG_PHONEMES.get(tk.tag, ''.join(c for c in tk.text if c in PUNCTS))
                     tk._.rating = 4
-                    # if not tk.phonemes:
-                    #     print('❌', 'TODO:PUNCT', tk.text)
                 elif currency is not None:
                     if tk.tag != 'CD':
                         currency = None

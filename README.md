@@ -2,31 +2,42 @@
 
 [Complete speech-stack wiki](https://darbotlm.github.io/kokoro-onnx/misaki/overview/) |
 [Fork releases](https://github.com/DarbotLM/misaki/releases) |
-[Latest Python 3.15.2 release](https://github.com/DarbotLM/misaki/releases/tag/py315-2026.12.02)
+[Misaki 0.9.5](https://github.com/DarbotLM/misaki/releases/tag/v0.9.5) |
+[Installation and verification](https://darbotlm.github.io/misaki/)
 
 Misaki is a G2P engine designed for [Kokoro](https://github.com/hexgrad/kokoro) models.
 
 ### Python 3.15.2 checkout
 
 English uses upstream `phonemizer>=3.6.0` (with `numpy>=2.5.5`, `torch>=2.15.0`,
-`transformers>=5.25.1`, `spacy>=3.8.18`, `thinc>=10.0.0`, and `pip>=26.3`), including its eSpeak
+`transformers>=5.25.1`, `spacy>=3.8.20`, `thinc>=10.0.0`, and `pip>=26.3`), including its eSpeak
 data-path API. This matches Kokoro ONNX and avoids installing two distributions
 that overwrite the same `phonemizer` module. Existing environments can migrate
 with `uv sync --locked --all-extras --reinstall-package phonemizer`.
 
-This local fork is `misaki==0.9.4+py315.2` and requires **CPython 3.15.2 only**
-(`>=3.15,<3.16`). Older runtimes are no longer supported. From this directory:
+This local fork is `misaki==0.9.5` and requires **CPython 3.15.x** (validated with 3.15.2)
+(`>=3.15,<3.16`). Older runtimes are no longer supported. Place the native
+CPython 3.15 Windows wheels from the paired [fonnx release](https://github.com/DarbotLM/fonnx/releases/tag/py315-2026.12.02)
+in `../dist/wheels-cp315`; uv uses that shared wheelhouse for Thinc 10, spaCy 3.8.20,
+and the curated-transformer dependencies. From this directory:
 
 ```powershell
-uv sync --locked --all-extras --python 3.15.2
-uv run --no-sync python -m pytest
+uv sync --locked --extra trf --python 3.15.2
+uv run --no-sync python -m pytest tests/test_compatibility.py
 uv build
 ```
 
 For English only, use `uv sync --locked --extra en`. Supported extras are `en`,
-`ja`, `ko`, `zh`, and `vi`. The sibling Kokoro project resolves this checkout through
-its local uv source mapping. With pip, install the local directory, not the old
-PyPI release: `python -m pip install ".[en]"`.
+`trf`, `ja`, `ko`, `zh`, and `vi`. The sibling Kokoro project resolves this checkout through
+its local uv source mapping. With pip, install from this checkout using
+`python -m pip install --find-links ../dist/wheels-cp315 ".[en]"`.
+
+On Windows x64, installing all language extras also builds native extensions for
+Japanese and Vietnamese. Use an x64 Visual Studio developer shell with the
+Windows SDK and Rust toolchain. The Japanese tokenizer needs the
+[MeCab SDK used by fugashi](https://github.com/chezou/mecab/releases/tag/mecab-0.996-msvc-5).
+Its upstream build looks for the headers, import library and DLL in `C:\mecab`.
+Then run `uv sync --locked --all-extras` and `uv run --no-sync python -m pytest`.
 
 English uses **spaCy 3.8.20 compiled natively against Thinc 10.0.0** (`cp315`)
 and the latest compatible PyTorch 2.15 / Transformers stack. **Both `trf=False`
@@ -36,19 +47,14 @@ on Python 3.15.2** via the `misaki[trf]` extra (`spacy-curated-transformers 0.3.
 [`DarbotLM/fonnx`](https://github.com/DarbotLM/fonnx/releases/tag/py315-2026.12.02)).
 
 
-
-
 Language smoke tests may download the Open JTalk dictionary and NLTK CMU corpus.
 Model and corpus downloads require network access on first use. Pure English
 compatibility tests use local dictionary data and do not download neural models.
 Upgrade the lockfile with `uv lock --upgrade`; a configured mirror may lag PyPI.
 
-The current **`py315-2026.12.02`** release publishes the Python 3.15.2
-`misaki==0.9.4+py315.2` wheel and source distribution with paired speech-stack
-checksums and provenance alongside [`DarbotLM/fonnx`](https://github.com/DarbotLM/fonnx/releases/tag/py315-2026.12.02),
-[`DarbotLM/kokoro`](https://github.com/DarbotLM/kokoro/releases/tag/py315-2026.12.02),
-[`DarbotLM/kokoro-onnx`](https://github.com/DarbotLM/kokoro-onnx/releases/tag/py315-2026.12.02),
-and [`DarbotLM/gen-audio v0.8.0`](https://github.com/DarbotLM/gen-audio/releases/tag/v0.8.0).
+[Misaki 0.9.5](https://github.com/DarbotLM/misaki/releases/tag/v0.9.5)
+provides a wheel, source distribution, build provenance and SHA-256 checksums.
+See the [installation guide](https://darbotlm.github.io/misaki/) for the native wheels and English models.
 
 Hosted demo: https://hf.co/spaces/hexgrad/Misaki-G2P
 

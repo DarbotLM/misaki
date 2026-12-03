@@ -16,10 +16,10 @@ From the repository root:
 ```powershell
 python scripts\build_release.py `
   --repo . `
-  --ref 7e69ac16cf444c734d5317d83aece627f4a74a1d `
-  --tag py315-2026.12.02 `
+  --ref (git rev-parse v0.9.5) `
+  --tag v0.9.5 `
   --python 3.15.2 `
-  --output C:\releases\misaki-py315
+  --output dist\0.9.5
 ```
 
 The output path must not exist. The builder refuses a mismatched remote tag.

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Misaki · Pronunciation for Kokoro</title>
+  <style>
+    :root { color-scheme: light dark; font: 17px/1.55 system-ui, sans-serif; }
+    body { max-width: 48rem; margin: auto; padding: 2rem 1.3rem 4rem; }
+    h1 { font-size: clamp(2.8rem, 8vw, 5rem); margin: .35em 0 0; line-height: 1.1; }
+    h2 { margin-top: 2em; line-height: 1.25; }
+    nav, footer { margin: 1.25rem 0; }
+    nav a { margin-right: 1.25rem; }
+    a { text-underline-offset: .18em; }
+    pre { padding: 1rem; overflow: auto; border: 1px solid GrayText; border-radius: .4rem; font-size: .9em; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Misaki</h1>
+  <p>Misaki converts written text into phonemes for Kokoro text-to-speech models. Its English pipeline uses a part-of-speech tagger, pronunciation dictionaries and a fallback model for unknown words.</p>
+  <nav aria-label="Project links">
+    <a href="https://github.com/DarbotLM/misaki/releases/tag/v0.9.5">Download 0.9.5</a>
+    <a href="https://github.com/DarbotLM/misaki">Source</a>
+    <a href="https://darbotlm.github.io/kokoro-onnx/misaki/overview/">Speech-stack wiki</a>
+  </nav>
+  <h2>Install on Windows x64</h2>
+  <p>Use CPython 3.15 and the five native or adapted wheels for Thinc, spaCy, spacy-curated-transformers, curated-transformers and curated-tokenizers from the <a href="https://github.com/DarbotLM/fonnx/releases/tag/py315-2026.12.02">FONNX native-wheel release</a>. From a checkout of the 0.9.5 tag, place the wheels in <code>../dist/wheels-cp315</code> and run these PowerShell commands.</p>
+  <pre><code>uv sync --locked --extra trf --python 3.15.2
+uv run --no-sync python -m spacy download en_core_web_sm
+uv run --no-sync python -m spacy download en_core_web_trf</code></pre>
+  <h2>Convert text to phonemes</h2>
+  <pre><code>from misaki import en
+
+g2p = en.G2P(trf=False, british=False)
+phonemes, tokens = g2p("The river flows through the city.")
+print(phonemes)</code></pre>
+  <p>Use <code>trf=True</code> for the transformer tagger or <code>british=True</code> for British English. The English dependency set uses spaCy 3.8.20 with Thinc 10.0.0. The transformer model uses the compatible curated adapter 0.3.1.</p>
+  <h2>Verify the release</h2>
+  <p>The <a href="https://github.com/DarbotLM/misaki/releases/tag/v0.9.5">release</a> includes the wheel, source archive, <a href="https://github.com/DarbotLM/misaki/releases/download/v0.9.5/SHA256SUMS.txt">SHA-256 checksums</a> and <a href="https://github.com/DarbotLM/misaki/releases/download/v0.9.5/provenance.json">build provenance</a>. The builder produces each distribution twice from the tagged Git tree and compares the resulting bytes.</p>
+  <footer><a href="https://github.com/DarbotLM/misaki/blob/v0.9.5/README.md">Language support and API examples</a></footer>
+</main>
+</body>
+</html>
